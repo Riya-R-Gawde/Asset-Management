@@ -1,0 +1,37 @@
+
+{
+  "users": [
+    {
+      "id": 1,
+      "employeeId": "EMP001",
+      "password": "test123",
+      "name": "Asha",
+      "role": "employee"
+    },
+    {
+      "id": 2,
+      "employeeId": "ADM001",
+      "password": "admin123",
+      "name": "Ravi",
+      "role": "admin"
+    }
+  ],
+  "assets": [
+    {
+      "id": 1,
+      "name": "Laptop",
+      "quantity": 5
+    },
+    {
+      "id": 2,
+      "name": "Mouse",
+      "quantity": 10
+    },
+    {
+      "id": 3,
+      "name": "Monitor",
+      "quantity": 0
+    }
+  ],
+  "requests": []
+}
