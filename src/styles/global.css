@@ -1,0 +1,77 @@
+/* ---------- Design tokens: change a colour here and it changes everywhere ---------- */
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --bg: #f3f4f6;
+  --card: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --danger: #dc2626;
+  --success: #16a34a;
+  --warning: #d97706;
+  --radius: 10px;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); }
+h1, h2, h3 { margin: 0 0 12px; }
+a { color: var(--primary); text-decoration: none; }
+
+/* ---------- Layout ---------- */
+.topbar {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+  gap: 12px; padding: 12px 24px; background: var(--card); border-bottom: 1px solid var(--border);
+}
+.topbar nav { display: flex; gap: 16px; }
+.topbar .who { display: flex; align-items: center; gap: 12px; color: var(--muted); }
+.page { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+
+/* ---------- Card ---------- */
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px; margin-bottom: 16px;
+}
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+.stat { font-size: 32px; font-weight: 700; }
+.muted { color: var(--muted); }
+
+/* ---------- Button ---------- */
+.btn {
+  padding: 9px 16px; border-radius: 8px; border: 1px solid transparent;
+  font-size: 15px; cursor: pointer;
+}
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+.btn-secondary { background: #fff; border-color: var(--border); color: var(--text); }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-small { padding: 5px 10px; font-size: 13px; }
+
+/* ---------- Form ---------- */
+.field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px; }
+.field label { font-size: 14px; font-weight: 600; }
+.field input {
+  padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 15px; width: 100%;
+}
+.field input.has-error { border-color: var(--danger); }
+.error-text { color: var(--danger); font-size: 13px; }
+.alert-error { background: #fee2e2; color: #991b1b; padding: 10px; border-radius: 8px; margin-bottom: 14px; }
+.password-row { display: flex; gap: 8px; }
+
+/* ---------- Login page ---------- */
+.login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 16px; }
+.login-card { width: 100%; max-width: 380px; }
+
+/* ---------- Table ---------- */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); }
+th { font-size: 13px; color: var(--muted); text-transform: uppercase; }
+.row-form { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+.row-form .field { margin-bottom: 0; }
+.actions { display: flex; gap: 6px; }
+.badge { padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.badge-ok { background: #dcfce7; color: var(--success); }
+.badge-out { background: #fee2e2; color: var(--danger); }
