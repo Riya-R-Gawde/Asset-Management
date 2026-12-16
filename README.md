@@ -1,16 +1,34 @@
-# React + Vite
+# AssetHub: IT Asset Management
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Employees request IT assets and track them. Admin reviews requests, records approval, manages stock and hands over assets.
+Frontend: React + Vite. Practice backend: json-server (replaced by Express + MySQL in Week 3).
 
-Currently, two official plugins are available:
+## Run
+```
+npm install
+npm run api   # terminal 1: fake API on http://localhost:3001
+npm run dev   # terminal 2: app on http://localhost:5173
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Test logins
+| Role | Employee ID | Password |
+|------|-------------|----------|
+| Admin | ADM001 | admin123 |
+| Employee | EMP001 ... EMP006 | test123 |
 
-## React Compiler
+To reset the demo data, restore `db.json` from Git.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Data model (db.json -> MySQL tables later)
+- **categories**: Laptop, Monitor, ... (Category master)
+- **assets**: one row per *model* (category, model name, model number, total quantity, add date, notes, isActive)
+- **assignments**: who holds how many units of which model (created at handover)
+- **requests**: an employee picks a *category*, then a *model* (or "any available model"), plus quantity, priority, needed-by date and reason. Admin confirms the model at handover
+- **In stock = total quantity - assigned**. It is calculated, never stored, so it cannot drift.
 
-## Expanding the Oxlint configuration
+## Features
+**Admin:** dashboard (stats, module shortcuts, request status tiles, stock chart, stock alerts, recent requests),
+Add new asset (category dropdown with "+ New category"), Inventory master (category counts, click In stock / Assigned
+to drill down, searchable paginated asset list), asset detail (stock, holders, activity, edit, add stock, remove),
+Category master, Requests (status tabs, search, pagination), Review (stepper, approval proof, model + stock check, handover, reject).
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+**Employee:** dashboard, new request (category → model dropdown with live availability, priority, needed-by, summary panel), request history, asset history.
