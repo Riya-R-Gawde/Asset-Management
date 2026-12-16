@@ -85,13 +85,7 @@ export default function AdminDashboard() {
             </Link>
           </div>
 
-          {/* Stock numbers */}
-          <div className="grid">
-            <StatCard label="Total assets" value={total} icon="layers" tone="blue" to="/admin/inventory" hint={`${activeAssets.length} models`} />
-            <StatCard label="In stock" value={available} icon="box" tone="green" to="/admin/inventory" hint="Ready to hand over" />
-            <StatCard label="Assigned" value={assigned} icon="userCheck" tone="purple" to="/admin/inventory" hint="With employees" />
-            <StatCard label="Low / out of stock" value={lowStock.length} icon="alert" tone="red" hint={`${LOW_STOCK_LIMIT} or fewer left`} />
-          </div>
+
 
           {/* Request status tiles */}
           <h3 className="section-title">Requests by status</h3>

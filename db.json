@@ -12,7 +12,7 @@
       "id": 2,
       "employeeId": "ADM001",
       "password": "admin123",
-      "name": "Riya Sharma",
+      "name": "Riya",
       "role": "admin",
       "department": "IT Support"
     },
@@ -782,6 +782,22 @@
       "issuedAt": "",
       "assetId": "",
       "id": 21
+    },
+    {
+      "userId": 1,
+      "categoryId": 5,
+      "requestedAssetId": 14,
+      "quantity": 3,
+      "priority": "urgent",
+      "neededBy": "2026-12-18",
+      "reason": "abcdefghiyhihujmnh ngf",
+      "status": "pending",
+      "createdAt": "2026-12-16T10:04:49.648Z",
+      "rejectReason": "",
+      "proofFile": "",
+      "issuedAt": "",
+      "assetId": "",
+      "id": 22
     }
   ]
 }
