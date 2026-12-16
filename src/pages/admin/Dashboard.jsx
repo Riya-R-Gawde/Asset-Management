@@ -87,14 +87,7 @@ export default function AdminDashboard() {
 
 
 
-          {/* Request status tiles */}
-          <h3 className="section-title">Requests by status</h3>
-          <div className="grid status-grid">
-            {Object.entries(STATUS).map(([key, info]) => (
-              <StatCard key={key} label={info.label} value={countOf(key)} icon={info.icon} tone={info.tone}
-                to={`/admin/requests?status=${key}`} />
-            ))}
-          </div>
+
 
           <div className="two-col">
             <Card>
