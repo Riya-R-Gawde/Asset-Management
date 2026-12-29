@@ -7,7 +7,7 @@ import StockBadge from '../../components/StockBadge'
 import Pagination from '../../components/Pagination'
 import useInventoryData from '../../hooks/useInventoryData'
 import usePagination from '../../hooks/usePagination'
-import { assetTag } from '../../utils/inventory'
+import { assetTag, isHeld } from '../../utils/inventory'
 import { formatDate, formatDay } from '../../utils/format'
 
 // Opened from the Inventory master when you click a category, an In stock count or an Assigned count.
@@ -25,7 +25,7 @@ export default function CategoryDetail() {
 
   // Assignment rows with employee + model joined in
   const assignedRows = assignments
-    .filter((a) => models.some((m) => m.id === a.assetId))
+    .filter((a) => isHeld(a) && models.some((m) => m.id === a.assetId))
     .map((a) => ({ ...a, asset: models.find((m) => m.id === a.assetId), employee: users.find((u) => u.id === a.userId) }))
     .sort((a, b) => b.issuedAt.localeCompare(a.issuedAt))
 

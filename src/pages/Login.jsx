@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Navigate, useNavigate } from 'react-router'
 import { useAuth } from '../context/AuthContext'
 import { findUser } from '../services/api'
+import { homeFor } from '../utils/roles'
 import Card from '../components/Card'
 import FormInput from '../components/FormInput'
 import Button from '../components/Button'
@@ -19,7 +20,24 @@ export default function Login() {
   const [loading, setLoading] = useState(false)
 
   // Already logged in? Skip the login page.
-  if (user) return <Navigate to={user.role === 'admin' ? '/admin' : '/employee'} replace />
+  if (user) return <Navigate to={homeFor(user.role)} replace />
+
+  // One-click sign in for demos. Remove before going live.
+  async function demoLogin(id) {
+    setFormError('')
+    setLoading(true)
+    try {
+      const found = await findUser(id)
+      if (!found) return setFormError('Demo user not found. Restart "npm run api".')
+      if (found.status === 'resigned') return setFormError('This account is closed')
+      login(found)
+      navigate(homeFor(found.role))
+    } catch {
+      setFormError('Server not reachable')
+    } finally {
+      setLoading(false)
+    }
+  }
 
   async function handleSubmit(e) {
     e.preventDefault() // stop the browser from reloading the page
@@ -40,8 +58,12 @@ export default function Login() {
         setFormError('Wrong ID or password')
         return
       }
+      if (found.status === 'resigned') {
+        setFormError('This account is closed')
+        return
+      }
       login(found)
-      navigate(found.role === 'admin' ? '/admin' : '/employee') // 3. go by role
+      navigate(homeFor(found.role)) // 3. go by role
     } catch {
       setFormError('Server not reachable')
     } finally {
@@ -53,7 +75,7 @@ export default function Login() {
     <div className="login-wrap">
       <Card className="login-card">
         <h2>IT Asset Management</h2>
-        <p className="muted">Sign in as Employee or Admin</p>
+        <p className="muted">Sign in with your Employee ID</p>
 
         {formError && <div className="alert-error">{formError}</div>}
 
@@ -61,7 +83,7 @@ export default function Login() {
           <FormInput
             label="Employee ID" id="employeeId" value={employeeId}
             onChange={(e) => setEmployeeId(e.target.value)}
-            error={errors.employeeId} placeholder="e.g. ADM001"
+            error={errors.employeeId} 
           />
           <FormInput
             label="Password" id="password" value={password}
@@ -78,6 +100,13 @@ export default function Login() {
           </div>
           <Button text={loading ? 'Signing in...' : 'Login'} type="submit" disabled={loading} />
         </form>
+
+        <p className="muted">Or try a demo account</p>
+        <div className="actions">
+          {[['Employee', 'EMP001'], ['Admin', 'ADM001'], ['Super admin', 'SUP001']].map(([text, id]) => (
+            <Button key={id} text={text} variant="secondary" small disabled={loading} onClick={() => demoLogin(id)} />
+          ))}
+        </div>
       </Card>
     </div>
   )

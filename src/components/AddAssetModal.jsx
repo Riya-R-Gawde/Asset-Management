@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import VendorSelect from './VendorSelect'
 import Modal from './Modal'
 import FormInput from './FormInput'
 import Button from './Button'
@@ -17,6 +18,7 @@ export default function AddAssetModal({ categories, assets, defaultCategoryId = 
   const [quantity, setQuantity] = useState('1')
   const [addedDate, setAddedDate] = useState(todayStr())
   const [notes, setNotes] = useState('')
+  const [vendorId, setVendorId] = useState('')
   const [errors, setErrors] = useState({})
   const [formError, setFormError] = useState('')
   const [saving, setSaving] = useState(false)
@@ -35,6 +37,7 @@ export default function AddAssetModal({ categories, assets, defaultCategoryId = 
       else if (categories.some((c) => c.name.toLowerCase() === newCategory.trim().toLowerCase()))
         errs.newCategory = 'This category already exists. Select it from the list'
     }
+    if (!vendorId) errs.vendor = 'Select a vendor'
     if (!modelName.trim()) errs.modelName = 'Enter the model name'
     if (!modelNumber.trim()) errs.modelNumber = 'Enter the model number'
     if (!/^\d+$/.test(quantity) || Number(quantity) < 1) errs.quantity = 'Quantity must be a whole number, 1 or more'
@@ -57,7 +60,7 @@ export default function AddAssetModal({ categories, assets, defaultCategoryId = 
       if (makingNew) catId = (await addCategory(newCategory.trim())).id
       const saved = await addAsset({
         categoryId: catId, modelName: modelName.trim(), modelNumber: modelNumber.trim(),
-        totalQuantity: Number(quantity), addedDate, notes: notes.trim(),
+        totalQuantity: Number(quantity), addedDate, notes: notes.trim(), vendorId: Number(vendorId),
       })
       await onSaved(saved)
     } catch {
@@ -89,6 +92,7 @@ export default function AddAssetModal({ categories, assets, defaultCategoryId = 
             onChange={(e) => setModelName(e.target.value)} error={errors.modelName} />
           <FormInput label="Model number" id="modelNumber" value={modelNumber} placeholder="e.g. LAT-5450"
             onChange={(e) => setModelNumber(e.target.value)} error={errors.modelNumber} />
+          <VendorSelect value={vendorId} onChange={setVendorId} error={errors.vendor} />
           <FormInput label="Quantity" id="quantity" type="number" min="1" value={quantity}
             onChange={(e) => setQuantity(e.target.value)} error={errors.quantity} />
           <FormInput label="Add date" id="addedDate" type="date" max={todayStr()} value={addedDate}

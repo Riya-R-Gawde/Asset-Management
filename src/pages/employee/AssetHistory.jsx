@@ -34,13 +34,13 @@ export default function AssetHistory() {
         {rows.length === 0 ? <p className="muted empty">No assets issued to you yet</p> : (
           <div className="table-wrap">
             <table>
-              <thead><tr><th>Asset</th><th>Category</th><th>Model no.</th><th>Qty</th><th>Issued on</th><th>Request #</th></tr></thead>
+              <thead><tr><th>Asset</th><th>Category</th><th>Model no.</th><th>Qty</th><th>Issued on</th><th>Returned on</th><th>Request #</th></tr></thead>
               <tbody>
                 {pager.pageItems.map((r) => (
                   <tr key={r.id}>
                     <td><strong>{r.asset?.modelName}</strong><div className="muted">{assetTag(r.assetId)}</div></td>
                     <td>{r.categoryName}</td><td>{r.asset?.modelNumber}</td><td>{r.quantity}</td>
-                    <td className="nowrap">{formatDate(r.issuedAt)}</td><td>{r.requestId}</td>
+                    <td className="nowrap">{formatDate(r.issuedAt)}</td><td className="nowrap">{formatDate(r.returnedAt) || 'With you'}</td><td>{r.requestId}</td>
                   </tr>
                 ))}
               </tbody>

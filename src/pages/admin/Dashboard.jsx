@@ -52,7 +52,7 @@ export default function AdminDashboard() {
       <div className="page-head">
         <div>
           <h2>{greeting()}, {user.name.split(' ')[0]}</h2>
-          <p className="muted">Here is what is happening with your IT assets today.</p>
+        
         </div>
         <Button text="Add new asset" icon="plus" onClick={() => setShowAdd(true)} />
       </div>
@@ -69,20 +69,19 @@ export default function AdminDashboard() {
               <div className="stat-icon tone-blue"><Icon name="box" size={24} /></div>
               <h3>Inventory master</h3>
               <p className="muted">{summary.length} categories · {available} in stock · {assigned} assigned</p>
-              <span className="module-go">Open inventory <Icon name="chevronRight" size={16} /></span>
+               
             </Link>
             <Link to="/admin/categories" className="module">
               <div className="stat-icon tone-purple"><Icon name="tag" size={24} /></div>
               <h3>Category master</h3>
               <p className="muted">{summary.length} active categories · manage names and groups</p>
-              <span className="module-go">Manage categories <Icon name="chevronRight" size={16} /></span>
+              
             </Link>
             <Link to="/admin/requests" className="module">
               <div className="stat-icon tone-amber"><Icon name="inbox" size={24} /></div>
               <h3>Requests</h3>
               <p className="muted">{countOf('pending')} pending · {countOf('in_progress')} in progress</p>
-              <span className="module-go">Review requests <Icon name="chevronRight" size={16} /></span>
-            </Link>
+             </Link>
           </div>
 
 

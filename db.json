@@ -6,13 +6,14 @@
       "password": "test123",
       "name": "Asha Patil",
       "role": "employee",
-      "department": "Engineering"
+      "department": "Engineering",
+      "status": "active"
     },
     {
       "id": 2,
       "employeeId": "ADM001",
       "password": "admin123",
-      "name": "Riya",
+      "name": "Riya Gawde",
       "role": "admin",
       "department": "IT Support"
     },
@@ -22,7 +23,8 @@
       "password": "test123",
       "name": "Neha Kulkarni",
       "role": "employee",
-      "department": "Design"
+      "department": "Design",
+      "status": "active"
     },
     {
       "id": 4,
@@ -30,7 +32,8 @@
       "password": "test123",
       "name": "Rahul Verma",
       "role": "employee",
-      "department": "Sales"
+      "department": "Sales",
+      "status": "active"
     },
     {
       "id": 5,
@@ -38,7 +41,8 @@
       "password": "test123",
       "name": "Priya Nair",
       "role": "employee",
-      "department": "Human Resources"
+      "department": "Human Resources",
+      "status": "active"
     },
     {
       "id": 6,
@@ -46,7 +50,8 @@
       "password": "test123",
       "name": "Vikram Singh",
       "role": "employee",
-      "department": "Finance"
+      "department": "Finance",
+      "status": "active"
     },
     {
       "id": 7,
@@ -54,7 +59,36 @@
       "password": "test123",
       "name": "Ananya Rao",
       "role": "employee",
-      "department": "Engineering"
+      "department": "Engineering",
+      "status": "active"
+    },
+    {
+      "id": 8,
+      "employeeId": "SUP001",
+      "password": "super123",
+      "name": "Super Admin",
+      "role": "superadmin",
+      "department": "IT"
+    },
+    {
+      "id": 9,
+      "employeeId": "EMP007",
+      "password": "test123",
+      "name": "Karan Mehta",
+      "role": "employee",
+      "department": "Sales",
+      "status": "resigned",
+      "resignedAt": "2026-12-18T11:00:00.000Z"
+    },
+    {
+      "id": 10,
+      "employeeId": "EMP008",
+      "password": "test123",
+      "name": "Sneha Joshi",
+      "role": "employee",
+      "department": "Finance",
+      "status": "resigned",
+      "resignedAt": "2026-12-22T10:00:00.000Z"
     }
   ],
   "categories": [
@@ -444,6 +478,33 @@
       "userId": 1,
       "quantity": 1,
       "issuedAt": "2026-12-06T06:40:00.000Z"
+    },
+    {
+      "id": 13,
+      "assetId": 1,
+      "requestId": 23,
+      "userId": 9,
+      "quantity": 1,
+      "issuedAt": "2026-10-15T06:00:00.000Z",
+      "returnedAt": "2026-12-18T11:00:00.000Z"
+    },
+    {
+      "id": 14,
+      "assetId": 7,
+      "requestId": 24,
+      "userId": 9,
+      "quantity": 1,
+      "issuedAt": "2026-10-15T06:00:00.000Z",
+      "returnedAt": "2026-12-18T11:00:00.000Z"
+    },
+    {
+      "id": 15,
+      "assetId": 2,
+      "requestId": 25,
+      "userId": 10,
+      "quantity": 1,
+      "issuedAt": "2026-10-15T06:00:00.000Z",
+      "returnedAt": "2026-12-22T10:00:00.000Z"
     }
   ],
   "requests": [
@@ -791,13 +852,241 @@
       "priority": "urgent",
       "neededBy": "2026-12-18",
       "reason": "abcdefghiyhihujmnh ngf",
-      "status": "pending",
+      "status": "seen",
       "createdAt": "2026-12-16T10:04:49.648Z",
       "rejectReason": "",
       "proofFile": "",
       "issuedAt": "",
       "assetId": "",
       "id": 22
+    },
+    {
+      "id": 23,
+      "userId": 9,
+      "categoryId": 1,
+      "quantity": 1,
+      "reason": "New joiner setup",
+      "status": "issued",
+      "createdAt": "2026-10-12T05:00:00.000Z",
+      "rejectReason": "",
+      "proofFile": "approval-23.png",
+      "issuedAt": "2026-10-15T06:00:00.000Z",
+      "assetId": 1,
+      "requestedAssetId": 1,
+      "priority": "normal",
+      "neededBy": ""
+    },
+    {
+      "id": 24,
+      "userId": 9,
+      "categoryId": 3,
+      "quantity": 1,
+      "reason": "New joiner setup",
+      "status": "issued",
+      "createdAt": "2026-10-12T05:00:00.000Z",
+      "rejectReason": "",
+      "proofFile": "approval-24.png",
+      "issuedAt": "2026-10-15T06:00:00.000Z",
+      "assetId": 7,
+      "requestedAssetId": 7,
+      "priority": "normal",
+      "neededBy": ""
+    },
+    {
+      "id": 25,
+      "userId": 10,
+      "categoryId": 1,
+      "quantity": 1,
+      "reason": "New joiner setup",
+      "status": "issued",
+      "createdAt": "2026-10-12T05:00:00.000Z",
+      "rejectReason": "",
+      "proofFile": "approval-25.png",
+      "issuedAt": "2026-10-15T06:00:00.000Z",
+      "assetId": 2,
+      "requestedAssetId": 2,
+      "priority": "normal",
+      "neededBy": ""
     }
-  ]
+  ],
+  "vendors": [
+    {
+      "id": 1,
+      "name": "Sample Vendor A",
+      "contact": "",
+      "phone": "",
+      "email": ""
+    },
+    {
+      "id": 2,
+      "name": "Sample Vendor B",
+      "contact": "",
+      "phone": "",
+      "email": ""
+    },
+    {
+      "id": 3,
+      "name": "Sample Vendor C",
+      "contact": "",
+      "phone": "",
+      "email": ""
+    }
+  ],
+  "purchases": [
+    {
+      "id": 1,
+      "assetId": 1,
+      "vendorId": 1,
+      "quantity": 12,
+      "date": "2026-09-10"
+    },
+    {
+      "id": 2,
+      "assetId": 2,
+      "vendorId": 2,
+      "quantity": 8,
+      "date": "2026-10-02"
+    },
+    {
+      "id": 3,
+      "assetId": 3,
+      "vendorId": 3,
+      "quantity": 3,
+      "date": "2026-11-05"
+    },
+    {
+      "id": 4,
+      "assetId": 4,
+      "vendorId": 1,
+      "quantity": 2,
+      "date": "2026-08-14"
+    },
+    {
+      "id": 5,
+      "assetId": 5,
+      "vendorId": 2,
+      "quantity": 6,
+      "date": "2026-07-21"
+    },
+    {
+      "id": 6,
+      "assetId": 6,
+      "vendorId": 3,
+      "quantity": 4,
+      "date": "2026-08-30"
+    },
+    {
+      "id": 7,
+      "assetId": 7,
+      "vendorId": 1,
+      "quantity": 20,
+      "date": "2026-09-18"
+    },
+    {
+      "id": 8,
+      "assetId": 8,
+      "vendorId": 2,
+      "quantity": 6,
+      "date": "2026-10-20"
+    },
+    {
+      "id": 9,
+      "assetId": 9,
+      "vendorId": 3,
+      "quantity": 4,
+      "date": "2026-06-11"
+    },
+    {
+      "id": 10,
+      "assetId": 10,
+      "vendorId": 1,
+      "quantity": 25,
+      "date": "2026-09-01"
+    },
+    {
+      "id": 11,
+      "assetId": 11,
+      "vendorId": 2,
+      "quantity": 6,
+      "date": "2026-10-12"
+    },
+    {
+      "id": 12,
+      "assetId": 12,
+      "vendorId": 3,
+      "quantity": 15,
+      "date": "2026-07-09"
+    },
+    {
+      "id": 13,
+      "assetId": 13,
+      "vendorId": 1,
+      "quantity": 30,
+      "date": "2026-09-01"
+    },
+    {
+      "id": 14,
+      "assetId": 14,
+      "vendorId": 2,
+      "quantity": 5,
+      "date": "2026-10-12"
+    },
+    {
+      "id": 15,
+      "assetId": 15,
+      "vendorId": 3,
+      "quantity": 18,
+      "date": "2026-07-09"
+    },
+    {
+      "id": 16,
+      "assetId": 16,
+      "vendorId": 1,
+      "quantity": 10,
+      "date": "2026-10-25"
+    },
+    {
+      "id": 17,
+      "assetId": 17,
+      "vendorId": 2,
+      "quantity": 4,
+      "date": "2026-09-15"
+    },
+    {
+      "id": 18,
+      "assetId": 18,
+      "vendorId": 3,
+      "quantity": 7,
+      "date": "2026-09-25"
+    },
+    {
+      "id": 19,
+      "assetId": 19,
+      "vendorId": 1,
+      "quantity": 3,
+      "date": "2026-10-02"
+    },
+    {
+      "id": 20,
+      "assetId": 20,
+      "vendorId": 2,
+      "quantity": 3,
+      "date": "2026-05-17"
+    },
+    {
+      "id": 21,
+      "assetId": 21,
+      "vendorId": 3,
+      "quantity": 2,
+      "date": "2026-06-30"
+    },
+    {
+      "id": 22,
+      "assetId": 22,
+      "vendorId": 1,
+      "quantity": 5,
+      "date": "2026-08-08"
+    }
+  ],
+  "vendorReturns": []
 }

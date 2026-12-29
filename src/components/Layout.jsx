@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { NavLink, useNavigate } from 'react-router'
 import { useAuth } from '../context/AuthContext'
+import { ROLE_NAMES } from '../utils/roles'
 import Icon from './Icon'
 import { initials } from '../utils/format'
 
@@ -9,7 +10,9 @@ const NAV = {
     { to: '/admin', label: 'Dashboard', icon: 'dashboard', end: true },
     { to: '/admin/inventory', label: 'Inventory master', icon: 'box' },
     { to: '/admin/categories', label: 'Category master', icon: 'tag' },
+    { to: '/admin/vendors', label: 'Vendor master', icon: 'users' },
     { to: '/admin/requests', label: 'Requests', icon: 'inbox' },
+    { to: '/admin/employees', label: 'Employees', icon: 'userCheck' },
   ],
   employee: [
     { to: '/employee', label: 'Dashboard', icon: 'dashboard', end: true },
@@ -18,6 +21,15 @@ const NAV = {
     { to: '/employee/assets', label: 'Issued Asset Details', icon: 'laptop' },
   ],
 }
+
+NAV.superadmin = [
+  { to: '/super', label: 'Overview', icon: 'dashboard', end: true },
+  { to: '/super/assets', label: 'Assets', icon: 'box' },
+  { to: '/super/history', label: 'Asset history', icon: 'clock' },
+  { to: '/super/requests', label: 'Request history', icon: 'inbox' },
+  { to: '/super/employees', label: 'Employee assets', icon: 'userCheck' },
+  { to: '/super/vendors', label: 'Vendor summary', icon: 'users' },
+]
 
 // Left sidebar + top bar + page content. On phones the sidebar slides in from the left.
 export default function Layout({ children }) {
@@ -57,7 +69,7 @@ export default function Layout({ children }) {
             <div className="avatar">{initials(user.name)}</div>
             <div className="who-text">
               <strong>{user.name}</strong>
-              <span className="muted">{user.role === 'admin' ? 'Administrator' : 'Employee'}</span>
+              <span className="muted">{ROLE_NAMES[user.role]}</span>
             </div>
           </div>
         </header>

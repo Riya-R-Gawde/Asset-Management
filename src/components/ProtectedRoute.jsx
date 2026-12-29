@@ -1,4 +1,5 @@
 import { Navigate } from 'react-router'
+import { homeFor } from '../utils/roles'
 import { useAuth } from '../context/AuthContext'
 
 // Wrap a page with this to guard it.
@@ -9,7 +10,7 @@ export default function ProtectedRoute({ role, children }) {
   const { user } = useAuth()
   if (!user) return <Navigate to="/login" replace />
   if (role && user.role !== role) {
-    return <Navigate to={user.role === 'admin' ? '/admin' : '/employee'} replace />
+    return <Navigate to={homeFor(user.role)} replace />
   }
   return children
 }

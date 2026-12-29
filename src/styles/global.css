@@ -273,3 +273,20 @@ tr.clickable:hover td { background: #f8fafc; }
 .badge-low { background: #f1f5f9; color: #475569; }
 .sub { display: block; color: var(--muted); font-size: 13px; }
 @media (max-width: 860px) { .new-req-grid { grid-template-columns: 1fr; } }
+
+/* Super admin reports */
+.report-tools { align-items: center; }
+.report-tools input, .report-tools select { width: auto; }
+.hbar { display: grid; grid-template-columns: 130px 1fr 36px; gap: 10px; align-items: center; padding: 5px 0; font-size: 14px; }
+.hbar i { display: block; height: 12px; border-radius: 6px; background: var(--primary); }
+.columns { display: flex; gap: 12px; }
+.columns > div { flex: 1; text-align: center; }
+.columns > div > div { display: flex; align-items: flex-end; justify-content: center; gap: 3px; height: 160px; padding-top: 18px; }
+.columns i { width: 16px; position: relative; font-style: normal; font-size: 12px; }
+.columns b { position: absolute; top: -18px; left: 0; right: 0; }
+.columns .raised { background: #3b82f6; }
+.columns .issued { background: #22c55e; }
+.donut-row { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+.donut-row ul { list-style: none; padding: 0; }
+.donut { width: 150px; height: 150px; border-radius: 50%; mask: radial-gradient(circle, transparent 45px, #000 46px); }
+@media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }

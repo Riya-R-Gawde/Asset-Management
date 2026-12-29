@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router'
+import VendorSelect from '../../components/VendorSelect'
 import Layout from '../../components/Layout'
 import Card from '../../components/Card'
 import Button from '../../components/Button'
@@ -26,6 +27,7 @@ export default function Review() {
   const [rejectReason, setRejectReason] = useState('')
   const [pickedId, setPickedId] = useState(null)
   const [units, setUnits] = useState('')
+  const [vendorId, setVendorId] = useState('')
   const [showAdd, setShowAdd] = useState(false)
 
   const req = requests.find((r) => String(r.id) === id)
@@ -102,7 +104,8 @@ export default function Review() {
   const handleAddStock = () => run(async () => {
     if (!chosen) throw new Error('Choose a model first')
     if (!/^\d+$/.test(units) || Number(units) < 1) throw new Error('Enter a whole number, 1 or more')
-    await addStockToAsset(chosen.id, Number(units))
+    if (!vendorId) throw new Error('Select a vendor')
+    await addStockToAsset(chosen.id, Number(units), Number(vendorId))
     setUnits('')
   }, 'Stock added')
 
@@ -219,6 +222,7 @@ export default function Review() {
                             <label htmlFor="stockUnits">Units bought for selected model</label>
                             <input id="stockUnits" type="number" min="1" value={units} onChange={(e) => setUnits(e.target.value)} />
                           </div>
+                          <VendorSelect value={vendorId} onChange={setVendorId} />
                           <Button text="Add stock" onClick={handleAddStock} disabled={busy} />
                         </>
                       )}

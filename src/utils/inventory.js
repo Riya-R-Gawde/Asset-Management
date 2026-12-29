@@ -13,10 +13,14 @@ export function stockState(available) {
   return 'ok'
 }
 
+// An assignment with returnedAt is history only: those units are back in stock.
+export const isHeld = (assignment) => !assignment.returnedAt
+export const isResigned = (user) => user?.status === 'resigned'
+
 // Add assigned / available / categoryName to every asset row.
 export function enrichAssets(assets, assignments, categories) {
   const assignedBy = {}
-  assignments.forEach((a) => { assignedBy[a.assetId] = (assignedBy[a.assetId] || 0) + a.quantity })
+  assignments.filter(isHeld).forEach((a) => { assignedBy[a.assetId] = (assignedBy[a.assetId] || 0) + a.quantity })
   return assets.map((a) => {
     const assigned = assignedBy[a.id] || 0
     return {

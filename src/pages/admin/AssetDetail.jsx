@@ -1,16 +1,18 @@
+import { isHeld } from '../../utils/inventory'
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import Layout from '../../components/Layout'
 import Card from '../../components/Card'
 import Button from '../../components/Button'
 import Icon from '../../components/Icon'
+import VendorSelect from '../../components/VendorSelect'
 import Modal from '../../components/Modal'
 import FormInput from '../../components/FormInput'
 import StatCard from '../../components/StatCard'
 import StockBadge from '../../components/StockBadge'
 import ConfirmModal from '../../components/ConfirmModal'
 import useInventoryData from '../../hooks/useInventoryData'
-import { addStockToAsset, updateAsset, removeAsset } from '../../services/api'
+import { addStockToAsset, updateAsset, removeAsset, addPurchase } from '../../services/api'
 import { formatDate, formatDay } from '../../utils/format'
 
 // Full details of one model: stock, who holds it, and what happened to it.
@@ -24,6 +26,7 @@ export default function AssetDetail() {
   const [busy, setBusy] = useState(false)
 
   // form drafts
+  const [vendorId, setVendorId] = useState('')
   const [units, setUnits] = useState('1')
   const [name, setName] = useState('')
   const [number, setNumber] = useState('')
@@ -31,14 +34,20 @@ export default function AssetDetail() {
   const [notes, setNotes] = useState('')
 
   const asset = enriched.find((a) => String(a.id) === id)
-  const holders = assignments
+  const records = assignments
     .filter((a) => String(a.assetId) === id)
     .map((a) => ({ ...a, employee: users.find((u) => u.id === a.userId) }))
     .sort((a, b) => b.issuedAt.localeCompare(a.issuedAt))
 
+  const holders = records.filter(isHeld)
+  const events = records.flatMap((r) => [
+    { key: `i${r.id}`, at: r.issuedAt, text: `${r.quantity} unit(s) issued to ${r.employee?.name}`, note: ` · Request #${r.requestId}` },
+    ...(r.returnedAt ? [{ key: `r${r.id}`, at: r.returnedAt, text: `${r.quantity} unit(s) returned by ${r.employee?.name}`, note: '' }] : []),
+  ]).sort((a, b) => b.at.localeCompare(a.at))
+
   function open(kind) {
     setFormError('')
-    if (kind === 'stock') setUnits('1')
+    if (kind === 'stock') { setUnits('1'); setVendorId('') }
     if (kind === 'edit') {
       setName(asset.modelName); setNumber(asset.modelNumber)
       setTotalQty(String(asset.totalQuantity)); setNotes(asset.notes || '')
@@ -63,7 +72,8 @@ export default function AssetDetail() {
   function submitStock(e) {
     e.preventDefault()
     if (!/^\d+$/.test(units) || Number(units) < 1) return setFormError('Enter a whole number, 1 or more')
-    save(() => addStockToAsset(asset.id, Number(units)), `Added ${units} unit(s) to stock`)
+    if (!vendorId) return setFormError('Select a vendor')
+    save(() => addStockToAsset(asset.id, Number(units), Number(vendorId)), `Added ${units} unit(s) to stock`)
   }
 
   function submitEdit(e) {
@@ -72,9 +82,13 @@ export default function AssetDetail() {
     if (!number.trim()) return setFormError('Model number cannot be empty')
     if (!/^\d+$/.test(totalQty)) return setFormError('Total quantity must be a whole number')
     if (Number(totalQty) < asset.assigned) return setFormError(`Total cannot be below ${asset.assigned}, the units already assigned`)
-    save(() => updateAsset(asset.id, {
-      modelName: name.trim(), modelNumber: number.trim(), totalQuantity: Number(totalQty), notes: notes.trim(),
-    }), 'Asset updated')
+    save(async () => {
+      await updateAsset(asset.id, {
+        modelName: name.trim(), modelNumber: number.trim(), totalQuantity: Number(totalQty), notes: notes.trim(),
+      })
+      const change = Number(totalQty) - asset.totalQuantity
+      if (change) await addPurchase(asset.id, null, change)
+    }, 'Asset updated')
   }
 
   async function confirmRemove() {
@@ -135,10 +149,10 @@ export default function AssetDetail() {
             <Card>
               <h3>Activity</h3>
               <ul className="timeline">
-                {holders.map((h) => (
-                  <li key={h.id}>
-                    <strong>{h.quantity} unit(s) issued to {h.employee?.name}</strong>
-                    <div className="muted">{formatDate(h.issuedAt)} · Request #{h.requestId}</div>
+                {events.map((e) => (
+                  <li key={e.key}>
+                    <strong>{e.text}</strong>
+                    <div className="muted">{formatDate(e.at)}{e.note}</div>
                   </li>
                 ))}
                 <li>
@@ -151,7 +165,7 @@ export default function AssetDetail() {
 
           <Card>
             <h3>Assigned to</h3>
-            {holders.length === 0 ? <p className="muted">This model has not been assigned to anyone yet.</p> : (
+            {holders.length === 0 ? <p className="muted">Nobody holds this model right now.</p> : (
               <div className="table-wrap">
                 <table>
                   <thead><tr><th>Employee</th><th>Employee ID</th><th>Department</th><th>Qty</th><th>Request</th><th>Issued on</th></tr></thead>
@@ -175,6 +189,7 @@ export default function AssetDetail() {
               {formError && <div className="alert-error">{formError}</div>}
               <form onSubmit={submitStock} noValidate>
                 <p className="muted">Use this after buying more units outside the app. Now: {asset.totalQuantity} total, {asset.available} in stock.</p>
+                <VendorSelect value={vendorId} onChange={setVendorId} />
                 <FormInput label="Units to add" id="units" type="number" min="1" value={units} onChange={(e) => setUnits(e.target.value)} />
                 <div className="modal-actions">
                   <Button text="Cancel" variant="secondary" onClick={() => setModal(null)} />

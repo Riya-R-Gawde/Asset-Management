@@ -32,3 +32,10 @@ to drill down, searchable paginated asset list), asset detail (stock, holders, a
 Category master, Requests (status tabs, search, pagination), Review (stepper, approval proof, model + stock check, handover, reject).
 
 **Employee:** dashboard, new request (category → model dropdown with live availability, priority, needed-by, summary panel), request history, asset history.
+
+## Super admin, vendors and history
+- Super admin login: SUP001 / super123 (separate view-only area at /super: graphs, reports, CSV downloads).
+- Vendors in db.json are sample data.
+- Employees are Active or Resigned. Admin > Employees > Mark resigned takes all assets back (assignment gets `returnedAt`), rejects open requests and closes the login. EMP007 and EMP008 are sample resigned employees.
+- Super admin > Employee assets has CSV downloads for assigned assets and full assignment history.
+- Restart `npm run api` after updating db.json.
